@@ -6,6 +6,7 @@
 
 | الملف | الشكل |
 |---|---|
+| `hw-manager-pro.js` ⬅️ **`bookmarklet-pro.txt`** | **3.0 Pro:** كل الحقول (RSSI، PCI، TAC، TXPower، MCS، QAM، CQI، EARFCN، 5G) + Select/Combine BAND + Speed Test + Options (AUTO، Force 4G، محفوظة، اختبار أفضل باند، تقرير، بيانات خام، إعادة تشغيل) |
 | `hw-manager.js` ⬅️ `bookmarklet-offline.txt` | **الأساسية:** شكل HW Manager v1.0 الأصلي (أشرطة + CHANGE BAND + Force 4G) مع الإصلاحات |
 | `hw-manager-table.js` ⬅️ `bookmarklet-offline-table.txt` | لوحة داكنة فيها جدول الإشارة |
 | `hw-manager-v2.js` ⬅️ `bookmarklet-offline-v2.txt` | 3 تبويبات + سرعة + رسم بياني + اختبار أفضل باند |
