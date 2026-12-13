@@ -65,8 +65,8 @@
     let m; try { m = BigInt('0x' + hex); } catch (e) { return hex; }
     const out = [];
     for (let i = 0n; i < 64n; i++) if (m & (1n << i)) out.push('B' + (i + 1n));
-    if (m >= 0x7FFFFFFFFFFFFFFFn || out.length >= 10) return 'AUTO (' + (m >= 0x7FFFFFFFFFFFFFFFn ? 'ALL' : out.length) + ')';
-    return out.join('+');
+    if (m >= 0x7FFFFFFFFFFFFFFFn) return 'AUTO (ALL)';
+    return out.join('+') + (out.length >= 10 ? ' (AUTO)' : '');
   }
 
   async function currentBand() {
