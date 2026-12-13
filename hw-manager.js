@@ -99,7 +99,8 @@ let plmn = null, antTxt = '';
   async function slowInfo() {
     try {
       const nm = await get('/api/net/net-mode');
-      $('allowed').textContent = fromMask(x(nm, 'LTEBand'));
+      S.cur = x(nm, 'LTEBand');
+      $('allowed').textContent = fromMask(S.cur);
       $('f4g').checked = x(nm, 'NetworkMode') === '03';
     } catch (e) {}
     try { plmn = x(await get('/api/net/current-plmn'), 'Numeric'); } catch (e) {}
@@ -188,7 +189,8 @@ const band = x(s, 'band');
     }
   }
 
-  $('chg').onclick = () => apply(prompt('اكتب الباندات مفصولة بـ +\nمثال: 3 أو 3+1+40\nحط m بعد الباند الرئيسي: 3m+1\nأو AUTO للكل', '3'));
+  const curText = () => { const f = fromMask(S.cur); return f.startsWith('AUTO') ? 'AUTO' : f.replace(/B|\u200b/g, ''); };
+  $('chg').onclick = () => apply(prompt('الإعداد الحالي: ' + curText() + '\n\nاكتب الباندات مفصولة بـ +\nمثال: 3 أو 3+1+40\nحط m بعد الباند الرئيسي: 3m+1\nأو AUTO للكل', curText()));
   $('auto').onclick = () => apply('auto');
   $('f4g').onchange = () => st('ℹ️ خيار "4G فقط" ينطبق مع الضغطة الجاية على تغيير الباند أو AUTO');
   $('cl').onclick = () => { clearTimeout(S.t); el.remove(); delete window.__arhw; };
